@@ -1,0 +1,75 @@
+// Build Task Configurations
+{
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++.exe Build",
+            "command": "C:\\MinGW\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+
+                // SOURCE FILE(S)
+                "${workspaceFolder}\\src\\main.cpp",
+                "${workspaceFolder}\\include\\common\\shader.cpp",
+
+                // HEADER(S) AND LIBRARIE(S)
+                "-I${workspaceFolder}\\include",
+                "-L${workspaceFolder}\\lib",
+
+                // LINKING FLAG(S)
+                "-lglu32",
+                "-lglew32s",
+                "-lglfw3",
+                "-lopengl32",
+                "-lgdi32",
+                "-lAntTweakBar64",
+
+                /// COMPILATION FLAG(S) ///
+                // DEBUG FLAG(S)
+                "-g3",
+                "-Wall",
+                "-Wextra",
+                "-pedantic",
+
+                // OUTPUT FLAG(S)
+                "-o",
+                "${workspaceFolder}\\bin\\p1_c.exe", // You need to specify the output for gdb
+
+                // Not Necessary
+                // "-static-libgcc",
+                // "-static-libstdc++",
+            ],
+            "options": {
+                // "cwd": "${fileDirname}"
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "GNU g++ Build Task"
+        },
+        // {
+        //     "label": "GNU g++ Make",
+        //     "type": "shell",
+        //     "command": "",
+        //     "args":
+        //     [
+        //         "make"
+        //     ],
+        //     "group":
+        //     {
+        //         "kind": "build",
+        //         "isDefault": true
+        //     },
+        //     "presentation": {
+        //         "reveal": "always",
+        //     },
+        //     "problemMatcher": "$msCompile"
+        // }
+    ],
+    "version": "2.0.0"
+}
